@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campamento Base OSO - Enseña por Colombia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oso: {
+                            blue: '#1e293b',   // Oso's main body color
+                            lightBlue: '#334155',
+                            snout: '#f8fafc',
+                            hat: '#a16207',
+                            vest: '#78350f',
+                            backpack: '#eab308'
+                        },
+                        forest: {
+                            bg: '#4ade80',     // Light background green
+                            dark: '#166534',   // Dark trees
+                            mid: '#22c55e',    // Mid ground bushes
+                            light: '#86efac',  // Foreground grass
+                            path: '#d4a373'    // Dirt path
+                        },
+                        paper: '#fefae0',
+                        ink: '#1e293b',
+                        accent: '#e07a5f',
+                    },
+                    fontFamily: {
+                        sans: ['"Open Sans"', 'sans-serif'],
+                        serif: ['"Merriweather"', 'serif'],
+                        comic: ['"Comic Sans MS"', '"Chalkboard SE"', 'sans-serif'], // For titles
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'scale-up': 'scaleUp 0.3s ease-out forwards',
+                        'walk': 'walk 0.5s steps(4) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleUp: {
+                            '0%': { opacity: '0', transform: 'scale(0.9)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        walk: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(5deg)' },
+                            '50%': { transform: 'rotate(0deg)' },
+                            '75%': { transform: 'rotate(-5deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&family=Fredoka+One&display=swap');
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            background-color: #4ade80; /* Base forest green */
+            overflow-x: hidden;
+            /* Forest background gradient */
+            background: linear-gradient(180deg, #166534 0%, #22c55e 50%, #4ade80 100%);
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka One', cursive, 'Comic Sans MS';
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1e8d9; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #e07a5f; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #d06a4f; 
+        }
+
+        .paper-texture {
+            background-color: #fefae0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* SVG Path Animation */
+        .path-line {
+            stroke-dasharray: 10;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+        
+        /* Forest Silhouette Background */
+        .forest-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23166534' fill-opacity='0.4' d='M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,128C672,139,768,213,864,229.3C960,245,1056,203,1152,176C1248,149,1344,139,1392,133.3L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: cover;
+        }
+
+        /* Disable interaction behind modal but keep bg */
+        .modal-active {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-ink antialiased min-h-screen relative">
+    <div class="forest-bg"></div>
+    <div id="root" class="relative z-10"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // --- SVGs Icons ---
+        const IconCarta = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+        );
+
+        const IconBrujula = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <circle cx="12" cy="12" r="10" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 7l-2 5 2 5 2-5-2-5z" fill="currentColor" />
+            </svg>
+        );
+
+        const IconMontana = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 20l5-10 4 6 5-12 4 16H3z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 10l2 4M17 4l-2 5" />
+            </svg>
+        );
+
+        const IconBosque = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-4M7 21v-3M17 21v-3" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l-5 7h3l-4 7h12l-4-7h3l-5-7z" fill="currentColor" fillOpacity="0.2" />
+            </svg>
+        );
+
+        const IconTelescopio = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l4-4m-2 6l10-10m4 0l-3 3M19 5l2 2M6 21l3-3m-6-1l3 3" />
+                <circle cx="15" cy="9" r="4" />
+            </svg>
+        );
+
+        const IconBitacora = () => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 4h14v16H5z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 2v4M16 2v4M5 8h14M9 12h6M9 16h4" />
+            </svg>
+        );
+
+        const CheckIcon = () => (
+            <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+        );
+
+        // --- Simplified SVG Oso Character ---
+        const OsoCharacter = ({ className }) => (
+            <svg viewBox="0 0 200 250" className={`drop-shadow-xl ${className}`} xmlns="http://www.w3.org/2000/svg">
+                <g id="oso" className="animate-float">
+                    {/* Backpack */}
+                    <rect x="50" y="80" width="100" height="120" rx="20" fill="#eab308"/>
+                    <rect x="60" y="70" width="80" height="40" rx="10" fill="#ca8a04"/>
+                    {/* Body */}
+                    <ellipse cx="100" cy="140" rx="60" ry="70" fill="#1e293b"/>
+                    {/* White belly */}
+                    <path d="M70,140 Q100,100 130,140 Q130,190 100,200 Q70,190 70,140 Z" fill="#f8fafc"/>
+                    {/* Vest */}
+                    <path d="M40,100 L70,100 L70,180 L40,180 Z" fill="#78350f"/>
+                    <path d="M160,100 L130,100 L130,180 L160,180 Z" fill="#78350f"/>
+                    {/* Head */}
+                    <circle cx="100" cy="80" r="45" fill="#1e293b"/>
+                    {/* Ears */}
+                    <circle cx="65" cy="45" r="15" fill="#1e293b"/>
+                    <circle cx="135" cy="45" r="15" fill="#1e293b"/>
+                    {/* Snout */}
+                    <ellipse cx="100" cy="90" rx="25" ry="20" fill="#f8fafc"/>
+                    <ellipse cx="100" cy="85" rx="8" ry="6" fill="#000"/>
+                    <path d="M100,91 L100,100" stroke="#000" strokeWidth="2"/>
+                    <path d="M90,100 Q100,105 110,100" fill="none" stroke="#000" strokeWidth="2"/>
+                    {/* Eyes/Glasses */}
+                    <circle cx="85" cy="70" r="12" fill="none" stroke="#fbbf24" strokeWidth="3"/>
+                    <circle cx="115" cy="70" r="12" fill="none" stroke="#fbbf24" strokeWidth="3"/>
+                    <line x1="97" y1="70" x2="103" y2="70" stroke="#fbbf24" strokeWidth="3"/>
+                    <circle cx="85" cy="70" r="3" fill="#000"/>
+                    <circle cx="115" cy="70" r="3" fill="#000"/>
+                    {/* Hat */}
+                    <path d="M50,45 Q100,10 150,45 L160,50 L40,50 Z" fill="#a16207"/>
+                    <rect x="50" y="40" width="100" height="10" fill="#713f12"/>
+                    {/* Arms holding binoculars */}
+                    <ellipse cx="60" cy="130" rx="15" ry="35" fill="#1e293b" transform="rotate(-30 60 130)"/>
+                    <ellipse cx="140" cy="130" rx="15" ry="35" fill="#1e293b" transform="rotate(30 140 130)"/>
+                    {/* Binoculars */}
+                    <rect x="80" y="105" width="20" height="30" rx="5" fill="#ef4444" transform="rotate(15 90 120)"/>
+                    <rect x="100" y="105" width="20" height="30" rx="5" fill="#ef4444" transform="rotate(-15 110 120)"/>
+                    <circle cx="95" cy="115" r="8" fill="#60a5fa"/>
+                    <circle cx="105" cy="115" r="8" fill="#60a5fa"/>
+                    {/* Legs */}
+                    <rect x="70" y="200" width="20" height="40" rx="5" fill="#1e293b"/>
+                    <rect x="110" y="200" width="20" height="40" rx="5" fill="#1e293b"/>
+                </g>
+            </svg>
+        );
+
+        // --- STREAMING_CHUNK:Definiendo los datos de contenido extraídos... ---
+        const ITEMS = [
+            {
+                id: 'brief',
+                title: 'Brief Institucional',
+                subtitle: '"Nuestra Apuesta"',
+                desc: 'Conoce la esencia de Enseña por Colombia y sus pilares.',
+                icon: <IconCarta />,
+                color: 'bg-blue-600',
+                position: { top: '20%', left: '10%' }, // Para posicionamiento en ruta desktop
+                content: (
+                    <div className="space-y-4">
+                        <p className="text-ink leading-relaxed">
+                            <strong>Propósito:</strong> Apoyar a jóvenes en transición a la vida adulta mediante los mundos del autoconocimiento, la formación y el trabajo. Buscamos que tomen decisiones informadas y con propósito.
+                        </p>
+                        <p className="text-ink leading-relaxed">
+                            <strong>Contexto:</strong> Somos parte de la red internacional <em>Teach For All</em>. Trabajamos por cerrar brechas educativas en comunidades diversas, conectando a líderes excepcionales.
+                        </p>
+                        <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                            <h4 className="font-bold text-orange-900 mb-2">Pilares de Calidad Educativa:</h4>
+                            <ul className="list-disc pl-5 text-sm space-y-1 text-orange-800">
+                                <li>Competencias académicas siglo XXI</li>
+                                <li>Competencias ciudadanas y educación para la Paz</li>
+                                <li>Educación para la salud y bienestar</li>
+                                <li>Educación ambiental</li>
+                                <li>Habilidades socioemocionales</li>
+                                <li className="font-bold text-accent">Orientación Socio Ocupacional (OSO)</li>
+                            </ul>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: 'marco',
+                title: 'Marco Metodológico',
+                subtitle: '"La Brújula del Camino"',
+                desc: 'El sustento conceptual y diagnóstico de la intervención.',
+                icon: <IconBrujula />,
+                color: 'bg-yellow-600',
+                position: { top: '50%', left: '30%' },
+                content: (
+                    <div className="space-y-4">
+                        <p className="text-ink leading-relaxed">
+                            <strong>Definición:</strong> La Orientación Socio Ocupacional (OSO) es entendida como un conjunto de procesos y estrategias para que las personas articulen el conocimiento sobre sí mismas, las oportunidades de formación y el mundo del trabajo, tomando decisiones informadas y racionales.
+                        </p>
+                        <div className="bg-red-50 p-4 rounded-lg border border-red-200">
+                            <h4 className="font-bold text-red-800 mb-2">El Sentido de Urgencia (Diagnóstico):</h4>
+                            <ul className="list-disc pl-5 text-sm text-red-900 space-y-2">
+                                <li>En 2023, la tasa de tránsito inmediato a educación superior fue de solo el <strong>43.1%</strong>. En la ruralidad, esta cifra es menor al 30%.</li>
+                                <li>Existen barreras estructurales graves: económicas, falta de conectividad y profunda falta de información.</li>
+                                <li>Más del 40% de los estudiantes de 9° y 10° no identifican programas alineados a sus intereses.</li>
+                            </ul>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: 'cartilla1',
+                title: 'Cartilla 1',
+                subtitle: '"La Montaña del Autoconocimiento"',
+                desc: '¿Quién soy y pa\' dónde voy?',
+                icon: <IconMontana />,
+                color: 'bg-teal-600',
+                position: { top: '30%', left: '50%' },
+                content: (
+                    <div className="space-y-4">
+                        <div className="text-center pb-4 border-b border-gray-200">
+                            <h3 className="text-xl font-bold text-teal-700 font-title">¿Quién soy y pa' dónde voy?</h3>
+                        </div>
+                        <p className="text-ink leading-relaxed">
+                            <strong>Foco (Grado 9°):</strong> Reconocimiento profundo de intereses, habilidades, valores, competencias y sueños. Es el primer paso vital antes de tomar cualquier decisión externa.
+                        </p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100">
+                                <h4 className="font-bold text-teal-800">Historia de Vida</h4>
+                                <p className="text-sm mt-1 text-teal-700">Conocer nuestra historia y familia para entender la influencia en nuestra identidad.</p>
+                            </div>
+                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100">
+                                <h4 className="font-bold text-teal-800">Mis Capacidades</h4>
+                                <p className="text-sm mt-1 text-teal-700">Identificar habilidades y competencias (académicas y no académicas).</p>
+                            </div>
+                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100 md:col-span-2">
+                                <h4 className="font-bold text-teal-800">La Rueda de la Identidad</h4>
+                                <p className="text-sm mt-1 text-teal-700">Herramienta para identificar factores que conforman las identidades sociales (edad, origen, género, etc.) y priorizar los sueños y el proyecto de vida.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: 'cartilla2',
+                title: 'Cartilla 2',
+                subtitle: '"El Bosque de la Formación"',
+                desc: '¿Quién soy y qué quiero aprender?',
+                icon: <IconBosque />,
+                color: 'bg-green-700',
+                position: { top: '65%', left: '70%' },
+                content: (
+                    <div className="space-y-4">
+                        <div className="text-center pb-4 border-b border-gray-200">
+                            <h3 className="text-xl font-bold text-green-700 font-title">¿Quién soy y qué quiero aprender?</h3>
+                        </div>
+                        <p className="text-ink leading-relaxed">
+                            <strong>Foco (Grado 10°):</strong> Orientación detallada en carreras técnicas, tecnológicas y profesionales. Aprender a navegar el ecosistema educativo.
+                        </p>
+                        <ul className="space-y-3 mt-4">
+                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
+                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">1</span>
+                                <p className="text-sm text-green-900"><strong>Sistema Educativo:</strong> Conocer las diferencias entre Formación para el Trabajo (SENA) vs. Educación Superior (Profesionales).</p>
+                            </li>
+                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
+                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">2</span>
+                                <p className="text-sm text-green-900"><strong>Áreas de Conocimiento:</strong> Mapear las afinidades personales con áreas como Ciencias de la Salud, Ingenierías, Bellas Artes, etc.</p>
+                            </li>
+                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
+                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">3</span>
+                                <p className="text-sm text-green-900"><strong>Requisitos e Investigación:</strong> Entrenamiento en cómo buscar información sobre requisitos de ingreso y opciones locales.</p>
+                            </li>
+                        </ul>
+                    </div>
+                )
+            },
+            {
+                id: 'cartilla3',
+                title: 'Cartilla 3',
+                subtitle: '"La Galaxia del Trabajo"',
+                desc: '¿Quién soy y qué quiero sumarle al mundo?',
+                icon: <IconTelescopio />,
+                color: 'bg-purple-700',
+                position: { top: '35%', left: '85%' },
+                content: (
+                    <div className="space-y-4">
+                        <div className="text-center pb-4 border-b border-gray-200">
+                            <h3 className="text-xl font-bold text-purple-700 font-title">¿Quién soy y qué quiero sumarle al mundo?</h3>
+                        </div>
+                        <p className="text-ink leading-relaxed">
+                            <strong>Foco (Grado 11°):</strong> Aproximación crítica y práctica al mundo productivo y los diferentes sectores laborales.
+                        </p>
+                        <div className="bg-purple-50 p-4 rounded-lg mt-2 space-y-4 border border-purple-100">
+                            <div>
+                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> El Sentido del Trabajo</h4>
+                                <p className="text-sm text-purple-800 ml-5">Entender que el trabajo va más allá del sustento económico; es una forma de autorrealización y de aportar a la comunidad.</p>
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> Preparación Práctica</h4>
+                                <p className="text-sm text-purple-800 ml-5">Elaboración de la hoja de vida, simulacros de entrevistas, y comprensión de derechos laborales y contratos.</p>
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> Nuevas Modalidades</h4>
+                                <p className="text-sm text-purple-800 ml-5">Identificación de las <em>apuestas productivas de la región</em> y exploración de nuevos mundos como el Teletrabajo y los Bootcamps digitales.</p>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: 'guias',
+                title: 'Guías y Cronogramas',
+                subtitle: '"Tu Hoja de Ruta"',
+                desc: 'El plan detallado de implementación paso a paso.',
+                icon: <IconBitacora />,
+                color: 'bg-rose-600',
+                position: { top: '80%', left: '90%' }, // Final destination
+                content: (
+                    <div className="space-y-4">
+                        <p className="text-ink leading-relaxed">
+                            <strong>Estructura General:</strong> El programa está diseñado para implementarse de manera progresiva. Haz clic en cada grado para ver su enfoque:
+                        </p>
+                        
+                        {/* Interactive Accordion for Guides */}
+                        <div className="space-y-2 mt-4">
+                            <details className="group border border-rose-200 rounded-lg bg-white overflow-hidden" open>
+                                <summary className="bg-rose-50 px-4 py-3 font-bold text-rose-900 cursor-pointer flex justify-between items-center hover:bg-rose-100 transition-colors">
+                                    <span>Grado 9° (Aprox. 25 Horas)</span>
+                                    <span className="transition group-open:rotate-180">▼</span>
+                                </summary>
+                                <div className="p-4 text-sm text-ink/80 bg-white border-t border-rose-100">
+                                    Fuerte énfasis en el <strong>Autoconocimiento</strong> (7 sesiones). Introducción guiada al Mundo de la Formación (5 sesiones) y acercamiento inicial a los imaginarios del Mundo del Trabajo (4 sesiones).
+                                </div>
+                            </details>
+                            
+                            <details className="group border border-rose-200 rounded-lg bg-white overflow-hidden">
+                                <summary className="bg-rose-50 px-4 py-3 font-bold text-rose-900 cursor-pointer flex justify-between items-center hover:bg-rose-100 transition-colors">
+                                    <span>Grado 10° (Aprox. 22 Horas)</span>
+                                    <span className="transition group-open:rotate-180">▼</span>
+                                </summary>
+                                <div className="p-4 text-sm text-ink/80 bg-white border-t border-rose-100">
+                                    Equilibrio en los 3 mundos. Se profundiza en el <strong>Mundo del Trabajo</strong> (6 sesiones) haciendo un paseo por diversas oportunidades laborales y analizando las necesidades del contexto.
+                                </div>
+                            </details>
+
+                            <details className="group border border-rose-200 rounded-lg bg-white overflow-hidden">
+                                <summary className="bg-rose-50 px-4 py-3 font-bold text-rose-900 cursor-pointer flex justify-between items-center hover:bg-rose-100 transition-colors">
+                                    <span>Grado 11° (Aprox. 19 Horas)</span>
+                                    <span className="transition group-open:rotate-180">▼</span>
+                                </summary>
+                                <div className="p-4 text-sm text-ink/80 bg-white border-t border-rose-100">
+                                    Enfoque en la <strong>Toma de Decisiones y Acción</strong>. Visitas a instituciones, preparación de hoja de vida, cajas de herramientas frente a dificultades y revisión de requisitos de ingreso.
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                )
+            }
+        ];
+
+        // --- STREAMING_CHUNK:Componente Modal de Ficha Resumen ---
+        const Modal = ({ item, onClose, onComplete }) => {
+            if (!item) return null;
+            
+            // Mark as complete as soon as it's opened
+            useEffect(() => {
+                onComplete(item.id);
+            }, [item.id]);
+
+            return (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+                    {/* Backdrop */}
+                    <div className="absolute inset-0 bg-forest-dark/80 backdrop-blur-sm transition-opacity" onClick={onClose}></div>
+                    
+                    {/* Modal Content */}
+                    <div className="bg-paper w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl relative z-50 flex flex-col paper-texture animate-scale-up border-4 border-white/50">
+                        
+                        {/* Header */}
+                        <div className={`${item.color} p-6 rounded-t-xl text-white flex justify-between items-start shadow-inner`}>
+                            <div className="flex gap-4 items-center">
+                                <div className="p-2 bg-white/20 rounded-lg backdrop-blur-md">
+                                    {item.icon}
+                                </div>
+                                <div>
+                                    <h2 className="text-2xl font-bold font-title drop-shadow-md">{item.title}</h2>
+                                    <h3 className="text-sm font-medium opacity-90">{item.subtitle}</h3>
+                                </div>
+                            </div>
+                            <button 
+                                onClick={onClose}
+                                className="text-white hover:text-gray-200 bg-black/10 hover:bg-black/20 rounded-full p-2 transition-colors"
+                            >
+                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        {/* Body */}
+                        <div className="p-6 md:p-8 overflow-y-auto custom-scroll flex-grow text-gray-800">
+                            {item.content}
+                        </div>
+                        
+                        {/* Footer */}
+                        <div className="p-4 border-t border-gray-200 text-center bg-gray-50/50 rounded-b-xl flex justify-between items-center">
+                            <span className="text-xs text-gray-500 font-bold flex items-center gap-1">
+                                <CheckIcon /> Visto
+                            </span>
+                            <button 
+                                onClick={onClose}
+                                className={`${item.color} hover:opacity-90 text-white font-bold py-2 px-6 rounded-full transition-all shadow-md active:scale-95`}
+                            >
+                                Continuar explorando
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- STREAMING_CHUNK:Componente Principal App con lógica de ruta y progreso ---
+        const App = () => {
+            const [showIntro, setShowIntro] = useState(true);
+            const [activeItem, setActiveItem] = useState(null);
+            const [completedItems, setCompletedItems] = useState(new Set());
+
+            // Handle completion
+            const handleComplete = (id) => {
+                setCompletedItems(prev => new Set(prev).add(id));
+            };
+
+            // Progress calculation
+            const progressPercentage = Math.round((completedItems.size / ITEMS.length) * 100);
+            const allCompleted = completedItems.size === ITEMS.length;
+
+            // Lock body scroll when modal is open
+            useEffect(() => {
+                if (activeItem || showIntro) {
+                    document.body.classList.add('modal-active');
+                } else {
+                    document.body.classList.remove('modal-active');
+                }
+            }, [activeItem, showIntro]);
+
+            return (
+                <div className="min-h-screen flex flex-col relative overflow-hidden">
+                    
+                    {/* Header HUD (Heads Up Display) */}
+                    <header className="bg-forest-dark/90 backdrop-blur-md text-white p-4 shadow-lg sticky top-0 z-40 border-b border-forest-light/30">
+                        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div className="flex items-center gap-3">
+                                <OsoCharacter className="w-10 h-10 -mt-2 animate-none" />
+                                <div>
+                                    <h1 className="font-title text-xl text-yellow-300 drop-shadow-sm">Módulo 1: La Caja de Herramientas</h1>
+                                    <p className="text-xs text-green-100 hidden sm:block">Orientación Socio Ocupacional - Enseña por Colombia</p>
+                                </div>
+                            </div>
+                            
+                            {/* Progress Bar */}
+                            <div className="flex items-center gap-3 w-full sm:w-auto bg-black/20 py-2 px-4 rounded-full">
+                                <span className="text-sm font-bold whitespace-nowrap">Progreso:</span>
+                                <div className="w-32 sm:w-48 h-3 bg-white/20 rounded-full overflow-hidden">
+                                    <div 
+                                        className="h-full bg-yellow-400 transition-all duration-1000 ease-out relative"
+                                        style={{ width: `${progressPercentage}%` }}
+                                    >
+                                        <div className="absolute inset-0 bg-white/30 w-full animate-[pulse_2s_infinite]"></div>
+                                    </div>
+                                </div>
+                                <span className="text-sm font-bold text-yellow-300">{completedItems.size}/{ITEMS.length}</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Main Exploration Area */}
+                    <main className="flex-grow relative w-full h-[800px] md:h-[calc(100vh-80px)] overflow-y-auto md:overflow-hidden custom-scroll">
+                        
+                        {/* Decorative Background Elements */}
+                        <div className="absolute top-20 left-10 text-6xl opacity-20 pointer-events-none filter blur-sm">🌲</div>
+                        <div className="absolute top-40 right-20 text-8xl opacity-10 pointer-events-none filter blur-sm">🌳</div>
+                        <div className="absolute bottom-20 left-1/4 text-7xl opacity-15 pointer-events-none filter blur-sm">🌲</div>
+                        
+                        {/* The Path (SVG dashed line connecting items - Visible mostly on desktop) */}
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none hidden md:block z-0" style={{ minHeight: '600px' }}>
+                            <path 
+                                d="M 10% 25% Q 30% 20% 30% 55% T 50% 35% T 70% 70% T 85% 40% T 90% 85%" 
+                                fill="none" 
+                                stroke="#fefae0" 
+                                strokeWidth="4" 
+                                strokeDasharray="10 10" 
+                                className="opacity-50 path-line"
+                            />
+                        </svg>
+
+                        {/* Items Container */}
+                        <div className="relative w-full max-w-6xl mx-auto h-full min-h-[800px] flex flex-col md:block p-4 gap-8 z-10 py-12 md:py-0">
+                            {ITEMS.map((item, index) => {
+                                const isCompleted = completedItems.has(item.id);
+                                return (
+                                    <div 
+                                        key={item.id} 
+                                        // Mobile: block layout. Desktop: absolute positioning based on data
+                                        className={`
+                                            relative md:absolute flex md:flex-col items-center gap-4 md:gap-2
+                                            bg-white/80 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none backdrop-blur-sm md:backdrop-blur-none shadow-md md:shadow-none
+                                            transition-all duration-300 transform md:-translate-x-1/2 md:-translate-y-1/2
+                                            hover:scale-105 cursor-pointer group
+                                        `}
+                                        style={{ 
+                                            // Apply absolute positioning only on medium screens and up
+                                            ...(window.innerWidth >= 768 ? { top: item.position.top, left: item.position.left } : {}) 
+                                        }}
+                                        onClick={() => setActiveItem(item)}
+                                    >
+                                        {/* Mobile Path connector (vertical line) */}
+                                        {index !== ITEMS.length - 1 && (
+                                            <div className="absolute left-10 top-20 bottom-[-2rem] w-1 bg-white/50 border-l-4 border-dashed border-white/50 md:hidden -z-10"></div>
+                                        )}
+
+                                        {/* Icon Container */}
+                                        <div className={`
+                                            relative w-16 h-16 md:w-24 md:h-24 rounded-full flex items-center justify-center shadow-xl border-4 border-white z-10 transition-transform duration-300
+                                            ${item.color} ${isCompleted ? 'ring-4 ring-yellow-400 ring-offset-2 ring-offset-forest-mid' : 'group-hover:rotate-12'}
+                                        `}>
+                                            {item.icon}
+                                            
+                                            {/* Completion Badge */}
+                                            {isCompleted && (
+                                                <div className="absolute -bottom-2 -right-2 bg-yellow-400 rounded-full p-1 border-2 border-white shadow-lg animate-scale-up z-20">
+                                                    <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"/></svg>
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Label */}
+                                        <div className="text-left md:text-center flex-grow md:w-48">
+                                            <span className="bg-white text-forest-dark font-bold px-3 py-1.5 rounded-lg shadow-md text-sm md:text-base block font-title border-b-2 border-gray-200">
+                                                {item.title}
+                                            </span>
+                                            <span className="text-xs font-semibold text-white/90 bg-black/40 px-2 py-1 rounded mt-1 inline-block md:hidden">
+                                                Toca para explorar
+                                            </span>
+                                        </div>
+
+                                        {/* Desktop Tooltip */}
+                                        <div className="absolute top-full mt-2 w-48 bg-white text-forest-dark text-xs p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none hidden md:block z-30 shadow-2xl border border-gray-100">
+                                            <strong className="block text-accent mb-1">{item.subtitle}</strong>
+                                            {item.desc}
+                                            <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[8px] border-l-transparent border-b-[8px] border-b-white border-r-[8px] border-r-transparent"></div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </main>
+
+                    {/* Completion Banner (Shows when all items are clicked) */}
+                    {allCompleted && !activeItem && (
+                        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-md bg-white p-4 rounded-xl shadow-2xl border-4 border-yellow-400 animate-bounce-slow z-30 flex items-center gap-4">
+                            <OsoCharacter className="w-16 h-16 flex-shrink-0" />
+                            <div>
+                                <h3 className="font-title text-forest-dark text-lg">¡Caja de herramientas lista!</h3>
+                                <p className="text-sm text-gray-600">Has explorado todos los insumos. ¡Estás preparado/a para el siguiente módulo!</p>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Intro Modal Overlay */}
+                    {showIntro && (
+                        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+                            <div className="absolute inset-0 bg-forest-dark/90 backdrop-blur-md"></div>
+                            
+                            <div className="bg-paper p-8 md:p-10 rounded-3xl max-w-2xl w-full text-center paper-texture shadow-2xl relative z-10 border-8 border-white/20 animate-scale-up">
+                                
+                                <OsoCharacter className="w-32 h-40 mx-auto -mt-20 mb-4 animate-float" />
+                                
+                                <h1 className="text-3xl md:text-4xl font-bold text-forest-dark mb-4 font-title">¡Bienvenido al Campamento Base!</h1>
+                                
+                                <div className="space-y-4 text-ink/80 mb-8 text-left md:text-center text-sm md:text-base leading-relaxed bg-white/50 p-6 rounded-xl border border-white">
+                                    <p>
+                                        Antes de empezar a escalar la montaña o navegar por la galaxia, necesitamos preparar nuestro equipaje.
+                                    </p>
+                                    <p>
+                                        Aquí encontrarás la <strong>'Caja de Herramientas'</strong>. Explora el sendero tocando cada elemento para descubrir los documentos fundamentales que guiarán nuestro camino.
+                                    </p>
+                                </div>
+                                
+                                <button 
+                                    onClick={() => setShowIntro(false)}
+                                    className="bg-yellow-400 hover:bg-yellow-300 text-forest-dark font-title text-xl py-4 px-10 rounded-full shadow-[0_6px_0_#ca8a04] hover:shadow-[0_4px_0_#ca8a04] hover:translate-y-1 transition-all active:shadow-none active:translate-y-2 w-full sm:w-auto"
+                                >
+                                    ¡Comenzar a explorar!
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Content Modal */}
+                    <Modal 
+                        item={activeItem} 
+                        onClose={() => setActiveItem(null)} 
+                        onComplete={handleComplete}
+                    />
+                </div>
+            );
+        };
+
+        // --- STREAMING_CHUNK:Renderizando la aplicación... ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
