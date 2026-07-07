@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campamento Base OSO - Enseña por Colombia</title>
+    <link rel="icon" href="imgs/favicon.ico" type="image/x-icon">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -135,7 +136,7 @@
             height: 100%;
             z-index: 0;
             pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23166534' fill-opacity='0.4' d='M0,192L48,197.3C96,203,192,213,288,192C384,171,480,117,576,128C672,139,768,213,864,229.3C960,245,1056,203,1152,176C1248,149,1344,139,1392,133.3L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-image: url("imgs/campamento-base.svg");
             background-repeat: repeat-x;
             background-size: cover;
         }
@@ -181,10 +182,9 @@
             </svg>
         );
 
-        const IconTelescopio = () => (
+        const IconLibro = () => (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-12 md:h-12 text-white">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l4-4m-2 6l10-10m4 0l-3 3M19 5l2 2M6 21l3-3m-6-1l3 3" />
-                <circle cx="15" cy="9" r="4" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
             </svg>
         );
 
@@ -201,52 +201,8 @@
             </svg>
         );
 
-        // --- Simplified SVG Oso Character ---
         const OsoCharacter = ({ className }) => (
-            <svg viewBox="0 0 200 250" className={`drop-shadow-xl ${className}`} xmlns="http://www.w3.org/2000/svg">
-                <g id="oso" className="animate-float">
-                    {/* Backpack */}
-                    <rect x="50" y="80" width="100" height="120" rx="20" fill="#eab308"/>
-                    <rect x="60" y="70" width="80" height="40" rx="10" fill="#ca8a04"/>
-                    {/* Body */}
-                    <ellipse cx="100" cy="140" rx="60" ry="70" fill="#1e293b"/>
-                    {/* White belly */}
-                    <path d="M70,140 Q100,100 130,140 Q130,190 100,200 Q70,190 70,140 Z" fill="#f8fafc"/>
-                    {/* Vest */}
-                    <path d="M40,100 L70,100 L70,180 L40,180 Z" fill="#78350f"/>
-                    <path d="M160,100 L130,100 L130,180 L160,180 Z" fill="#78350f"/>
-                    {/* Head */}
-                    <circle cx="100" cy="80" r="45" fill="#1e293b"/>
-                    {/* Ears */}
-                    <circle cx="65" cy="45" r="15" fill="#1e293b"/>
-                    <circle cx="135" cy="45" r="15" fill="#1e293b"/>
-                    {/* Snout */}
-                    <ellipse cx="100" cy="90" rx="25" ry="20" fill="#f8fafc"/>
-                    <ellipse cx="100" cy="85" rx="8" ry="6" fill="#000"/>
-                    <path d="M100,91 L100,100" stroke="#000" strokeWidth="2"/>
-                    <path d="M90,100 Q100,105 110,100" fill="none" stroke="#000" strokeWidth="2"/>
-                    {/* Eyes/Glasses */}
-                    <circle cx="85" cy="70" r="12" fill="none" stroke="#fbbf24" strokeWidth="3"/>
-                    <circle cx="115" cy="70" r="12" fill="none" stroke="#fbbf24" strokeWidth="3"/>
-                    <line x1="97" y1="70" x2="103" y2="70" stroke="#fbbf24" strokeWidth="3"/>
-                    <circle cx="85" cy="70" r="3" fill="#000"/>
-                    <circle cx="115" cy="70" r="3" fill="#000"/>
-                    {/* Hat */}
-                    <path d="M50,45 Q100,10 150,45 L160,50 L40,50 Z" fill="#a16207"/>
-                    <rect x="50" y="40" width="100" height="10" fill="#713f12"/>
-                    {/* Arms holding binoculars */}
-                    <ellipse cx="60" cy="130" rx="15" ry="35" fill="#1e293b" transform="rotate(-30 60 130)"/>
-                    <ellipse cx="140" cy="130" rx="15" ry="35" fill="#1e293b" transform="rotate(30 140 130)"/>
-                    {/* Binoculars */}
-                    <rect x="80" y="105" width="20" height="30" rx="5" fill="#ef4444" transform="rotate(15 90 120)"/>
-                    <rect x="100" y="105" width="20" height="30" rx="5" fill="#ef4444" transform="rotate(-15 110 120)"/>
-                    <circle cx="95" cy="115" r="8" fill="#60a5fa"/>
-                    <circle cx="105" cy="115" r="8" fill="#60a5fa"/>
-                    {/* Legs */}
-                    <rect x="70" y="200" width="20" height="40" rx="5" fill="#1e293b"/>
-                    <rect x="110" y="200" width="20" height="40" rx="5" fill="#1e293b"/>
-                </g>
-            </svg>
+            <img src="imgs/oso-presentador.svg" alt="OSO Presentador" className={`drop-shadow-xl ${className}`} />
         );
 
         // --- STREAMING_CHUNK:Definiendo los datos de contenido extraídos... ---
@@ -258,25 +214,25 @@
                 desc: 'Conoce la esencia de Enseña por Colombia y sus pilares.',
                 icon: <IconCarta />,
                 color: 'bg-blue-600',
-                position: { top: '20%', left: '10%' }, // Para posicionamiento en ruta desktop
+                position: { top: '15%', left: '10%' }, // Para posicionamiento en ruta desktop
                 content: (
                     <div className="space-y-4">
                         <p className="text-ink leading-relaxed">
-                            <strong>Propósito:</strong> Apoyar a jóvenes en transición a la vida adulta mediante los mundos del autoconocimiento, la formación y el trabajo. Buscamos que tomen decisiones informadas y con propósito.
+                            <strong>Propósito:</strong> Este documento enmarca la relevancia de la OSO en relación a la Teoría de Cambio de Enseña por Colombia y ofrecer detalles sobre cómo la OSO se ha implementado, junto a algunos resultados.
                         </p>
                         <p className="text-ink leading-relaxed">
-                            <strong>Contexto:</strong> Somos parte de la red internacional <em>Teach For All</em>. Trabajamos por cerrar brechas educativas en comunidades diversas, conectando a líderes excepcionales.
+                            <strong>Contexto:</strong> Enseña por Colombia ve una enorme necesidad de trabajar desde la educación por ampliar las oportunidades de niños y jóvenes para que desarrollen al máximo su potencial y logren una vida del tamaño de sus sueños.
                         </p>
-                        <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                            <h4 className="font-bold text-orange-900 mb-2">Pilares de Calidad Educativa:</h4>
-                            <ul className="list-disc pl-5 text-sm space-y-1 text-orange-800">
-                                <li>Competencias académicas siglo XXI</li>
-                                <li>Competencias ciudadanas y educación para la Paz</li>
-                                <li>Educación para la salud y bienestar</li>
-                                <li>Educación ambiental</li>
-                                <li>Habilidades socioemocionales</li>
-                                <li className="font-bold text-accent">Orientación Socio Ocupacional (OSO)</li>
-                            </ul>
+                        <p className="text-ink leading-relaxed">
+                            La información es un factor fundamental para ayudar a estudiantes a tomar mejores decisiones sobre su futuro.
+                        </p>
+                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <a href="https://docs.google.com/document/d/1z7tjBuKOhVN0Zn3D4ZwfdxXdEBQkdtKqWP7eodD_Gl0/edit?tab=t.0" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold text-sm transition-colors">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                                Ampliar información en el documento completo
+                            </a>
                         </div>
                     </div>
                 )
@@ -288,7 +244,7 @@
                 desc: 'El sustento conceptual y diagnóstico de la intervención.',
                 icon: <IconBrujula />,
                 color: 'bg-yellow-600',
-                position: { top: '50%', left: '30%' },
+                position: { top: '40%', left: '30%' },
                 content: (
                     <div className="space-y-4">
                         <p className="text-ink leading-relaxed">
@@ -312,31 +268,44 @@
                 desc: '¿Quién soy y pa\' dónde voy?',
                 icon: <IconMontana />,
                 color: 'bg-teal-600',
-                position: { top: '30%', left: '50%' },
-                content: (
-                    <div className="space-y-4">
-                        <div className="text-center pb-4 border-b border-gray-200">
-                            <h3 className="text-xl font-bold text-teal-700 font-title">¿Quién soy y pa' dónde voy?</h3>
-                        </div>
-                        <p className="text-ink leading-relaxed">
-                            <strong>Foco (Grado 9°):</strong> Reconocimiento profundo de intereses, habilidades, valores, competencias y sueños. Es el primer paso vital antes de tomar cualquier decisión externa.
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100">
-                                <h4 className="font-bold text-teal-800">Historia de Vida</h4>
-                                <p className="text-sm mt-1 text-teal-700">Conocer nuestra historia y familia para entender la influencia en nuestra identidad.</p>
-                            </div>
-                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100">
-                                <h4 className="font-bold text-teal-800">Mis Capacidades</h4>
-                                <p className="text-sm mt-1 text-teal-700">Identificar habilidades y competencias (académicas y no académicas).</p>
-                            </div>
-                            <div className="bg-teal-50 p-3 rounded-lg border border-teal-100 md:col-span-2">
-                                <h4 className="font-bold text-teal-800">La Rueda de la Identidad</h4>
-                                <p className="text-sm mt-1 text-teal-700">Herramienta para identificar factores que conforman las identidades sociales (edad, origen, género, etc.) y priorizar los sueños y el proyecto de vida.</p>
-                            </div>
-                        </div>
-                    </div>
-                )
+                position: { top: '25%', left: '50%' },
+                 content: (
+                     <div className="space-y-4">
+                         <div className="text-center pb-4 border-b border-gray-200">
+                             <h3 className="text-xl font-bold text-teal-700 font-title">¿Quién soy y pa' dónde voy?</h3>
+                             <p className="text-sm text-teal-700 mt-2">Tu guía de Orientación Socio Ocupacional</p>
+                         </div>
+                         <div className="bg-teal-50 p-4 rounded-lg border border-teal-100">
+                             <h4 className="font-bold text-teal-800 mb-2">¿Qué encontrarás aquí?</h4>
+                             <p className="text-sm text-teal-700 leading-relaxed">
+                                 Un recorrido interactivo diseñado como un viaje hacia el autoconocimiento. Esta cartilla te brindará las herramientas necesarias para explorar tu identidad, reconocer tus fortalezas y sentar las bases para construir tu proyecto de vida y tu futuro profesional.
+                             </p>
+                         </div>
+                         <div className="space-y-3 mt-4">
+                             <h4 className="font-bold text-teal-800">¿Qué actividades realizarás?</h4>
+                             <p className="text-ink text-sm leading-relaxed">
+                                 A través de 5 etapas prácticas de reflexión y creatividad, llevarás a cabo dinámicas como:
+                             </p>
+                             <ul className="space-y-3">
+                                 <li className="bg-teal-50 p-3 rounded-lg border border-teal-100 text-sm text-teal-900">
+                                     <strong>Línea de tiempo:</strong> Para reconstruir y valorar tu historia de vida.
+                                 </li>
+                                 <li className="bg-teal-50 p-3 rounded-lg border border-teal-100 text-sm text-teal-900">
+                                     <strong>Árbol genealógico:</strong> Para explorar tus raíces y el apoyo de tu entorno familiar.
+                                 </li>
+                                 <li className="bg-teal-50 p-3 rounded-lg border border-teal-100 text-sm text-teal-900">
+                                     <strong>Mapeo de capacidades:</strong> Para identificar tus habilidades y competencias únicas.
+                                 </li>
+                                 <li className="bg-teal-50 p-3 rounded-lg border border-teal-100 text-sm text-teal-900">
+                                     <strong>Diagramas de sueños:</strong> Para visualizar tus metas a corto y largo plazo.
+                                 </li>
+                                 <li className="bg-teal-50 p-3 rounded-lg border border-teal-100 text-sm text-teal-900">
+                                     <strong>Plan de acción:</strong> Creación de un cronograma de metas y diseño de tu propia "Rueda de la Identidad" para empezar a trabajar por tus objetivos hoy mismo.
+                                 </li>
+                             </ul>
+                         </div>
+                     </div>
+                 )
             },
             {
                 id: 'cartilla2',
@@ -345,64 +314,115 @@
                 desc: '¿Quién soy y qué quiero aprender?',
                 icon: <IconBosque />,
                 color: 'bg-green-700',
-                position: { top: '65%', left: '70%' },
-                content: (
-                    <div className="space-y-4">
-                        <div className="text-center pb-4 border-b border-gray-200">
-                            <h3 className="text-xl font-bold text-green-700 font-title">¿Quién soy y qué quiero aprender?</h3>
-                        </div>
-                        <p className="text-ink leading-relaxed">
-                            <strong>Foco (Grado 10°):</strong> Orientación detallada en carreras técnicas, tecnológicas y profesionales. Aprender a navegar el ecosistema educativo.
-                        </p>
-                        <ul className="space-y-3 mt-4">
-                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
-                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">1</span>
-                                <p className="text-sm text-green-900"><strong>Sistema Educativo:</strong> Conocer las diferencias entre Formación para el Trabajo (SENA) vs. Educación Superior (Profesionales).</p>
-                            </li>
-                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
-                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">2</span>
-                                <p className="text-sm text-green-900"><strong>Áreas de Conocimiento:</strong> Mapear las afinidades personales con áreas como Ciencias de la Salud, Ingenierías, Bellas Artes, etc.</p>
-                            </li>
-                            <li className="flex items-start bg-green-50 p-3 rounded-lg">
-                                <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 font-bold text-sm">3</span>
-                                <p className="text-sm text-green-900"><strong>Requisitos e Investigación:</strong> Entrenamiento en cómo buscar información sobre requisitos de ingreso y opciones locales.</p>
-                            </li>
-                        </ul>
-                    </div>
-                )
+                position: { top: '55%', left: '70%' },
+                 content: (
+                     <div className="space-y-4">
+                         <div className="text-center pb-4 border-b border-gray-200">
+                             <h3 className="text-xl font-bold text-green-700 font-title">¿Quién soy y qué quiero aprender?</h3>
+                             <p className="text-sm text-green-700 mt-2">Tu guía de Orientación Socio Ocupacional</p>
+                         </div>
+                         <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+                             <h4 className="font-bold text-green-800 mb-2">¿Qué encontrarás aquí?</h4>
+                             <p className="text-sm text-green-700 leading-relaxed">
+                                 Un viaje hacia el "Bosque de la Formación" diseñado para conectar tus habilidades actuales con tu futuro académico y laboral. Descubrirás cómo funciona el sistema educativo en Colombia, explorarás un amplio catálogo de profesiones y conocerás las rutas de acceso a la educación superior, formación técnica y alternativas modernas como bootcamps digitales y cursos virtuales.
+                             </p>
+                         </div>
+                         <div className="space-y-3 mt-4">
+                             <h4 className="font-bold text-green-800">¿Qué actividades realizarás?</h4>
+                             <p className="text-ink text-sm leading-relaxed">
+                                 A través de 7 etapas interactivas, llevarás a cabo dinámicas como:
+                             </p>
+                             <ul className="space-y-3">
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Análisis de tu territorio:</strong> Para reconocer las necesidades y oportunidades de tu entorno local.
+                                 </li>
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Escalera de trayectoria y cómic:</strong> Para reflexionar sobre tus logros en el colegio y proyectarte como protagonista de tu vida en 5 y 10 años.
+                                 </li>
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Árbol de áreas fundamentales:</strong> Para relacionar las materias escolares con tus pasiones y opciones profesionales.
+                                 </li>
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Juegos de tablero (Mapas):</strong> Para explorar de forma lúdica y en equipo las carreras universitarias y técnicas.
+                                 </li>
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Investigación práctica:</strong> Búsqueda guiada de requisitos reales, perfiles, instituciones y costos para las profesiones de tu interés.
+                                 </li>
+                                 <li className="bg-green-50 p-3 rounded-lg border border-green-100 text-sm text-green-900">
+                                     <strong>Inmersión digital:</strong> Exploración de plataformas de educación virtual (como Coursera, Domestika o Platzi) para comenzar a aprender en línea.
+                                 </li>
+                             </ul>
+                         </div>
+                     </div>
+                 )
             },
             {
                 id: 'cartilla3',
                 title: 'Cartilla 3',
                 subtitle: '"La Galaxia del Trabajo"',
                 desc: '¿Quién soy y qué quiero sumarle al mundo?',
-                icon: <IconTelescopio />,
+                icon: <IconLibro />,
                 color: 'bg-purple-700',
-                position: { top: '35%', left: '85%' },
-                content: (
-                    <div className="space-y-4">
-                        <div className="text-center pb-4 border-b border-gray-200">
-                            <h3 className="text-xl font-bold text-purple-700 font-title">¿Quién soy y qué quiero sumarle al mundo?</h3>
-                        </div>
-                        <p className="text-ink leading-relaxed">
-                            <strong>Foco (Grado 11°):</strong> Aproximación crítica y práctica al mundo productivo y los diferentes sectores laborales.
-                        </p>
-                        <div className="bg-purple-50 p-4 rounded-lg mt-2 space-y-4 border border-purple-100">
-                            <div>
-                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> El Sentido del Trabajo</h4>
-                                <p className="text-sm text-purple-800 ml-5">Entender que el trabajo va más allá del sustento económico; es una forma de autorrealización y de aportar a la comunidad.</p>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> Preparación Práctica</h4>
-                                <p className="text-sm text-purple-800 ml-5">Elaboración de la hoja de vida, simulacros de entrevistas, y comprensión de derechos laborales y contratos.</p>
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-purple-900 flex items-center gap-2"><span className="text-purple-500">✦</span> Nuevas Modalidades</h4>
-                                <p className="text-sm text-purple-800 ml-5">Identificación de las <em>apuestas productivas de la región</em> y exploración de nuevos mundos como el Teletrabajo y los Bootcamps digitales.</p>
-                            </div>
-                        </div>
-                    </div>
-                )
+                position: { top: '30%', left: '85%' },
+                 content: (
+                     <div className="space-y-4">
+                         <div className="text-center pb-4 border-b border-gray-200">
+                             <h3 className="text-xl font-bold text-purple-700 font-title">¿Quién soy y qué quiero sumarle al mundo?</h3>
+                             <p className="text-sm text-purple-700 mt-2">Tu guía de Orientación Socio Ocupacional</p>
+                         </div>
+                         <div className="bg-purple-50 p-4 rounded-lg border border-purple-100">
+                             <h4 className="font-bold text-purple-800 mb-2">Misión</h4>
+                             <p className="text-sm text-purple-700 leading-relaxed">
+                                 Un viaje espacial hacia la "Galaxia del Trabajo", guiado por el Oso, para conectar los intereses del estudiante con el mundo laboral.
+                             </p>
+                         </div>
+                         <div className="space-y-3">
+                             <h4 className="font-bold text-purple-800">El Equipaje (Metodología)</h4>
+                             <p className="text-ink text-sm leading-relaxed">
+                                 Sistema de aprendizaje interactivo guiado por iconos:
+                             </p>
+                             <ul className="space-y-3">
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Lupa y Cuaderno:</strong> Conceptos clave y registro de reflexiones.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Ficha y Linterna:</strong> Dinámicas de juego grupal y espacios de introspección.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Celular e Insignia:</strong> Envío de evidencias al docente y obtención de recompensas.
+                                 </li>
+                             </ul>
+                         </div>
+                         <div className="space-y-3">
+                             <h4 className="font-bold text-purple-800">Los Trayectos (Exploración)</h4>
+                             <ul className="space-y-3">
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Preparación:</strong> Análisis de las creencias sobre el trabajo y sus beneficios.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Planetas Vocacionales:</strong> Exploración de profesiones en cinco áreas: Artes, Economía, Vida (salud/ambiente), Tecnología y Humanidades.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Planeta Emergente:</strong> Introducción al teletrabajo y plataformas de empleo remoto.
+                                 </li>
+                             </ul>
+                         </div>
+                         <div className="space-y-3">
+                             <h4 className="font-bold text-purple-800">Volviendo al Hogar (Práctica)</h4>
+                             <ul className="space-y-3">
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Herramientas:</strong> Construcción de la Hoja de Vida.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Rutas:</strong> Mapeo de oportunidades productivas locales.
+                                 </li>
+                                 <li className="bg-purple-50 p-3 rounded-lg border border-purple-100 text-sm text-purple-900">
+                                     <strong>Formalidad:</strong> Diferencias entre trabajo formal e informal (prestaciones sociales).
+                                 </li>
+                             </ul>
+                         </div>
+                     </div>
+                 )
             },
             {
                 id: 'guias',
@@ -411,7 +431,7 @@
                 desc: 'El plan detallado de implementación paso a paso.',
                 icon: <IconBitacora />,
                 color: 'bg-rose-600',
-                position: { top: '80%', left: '90%' }, // Final destination
+                position: { top: '70%', left: '90%' }, // Final destination
                 content: (
                     <div className="space-y-4">
                         <p className="text-ink leading-relaxed">
@@ -543,13 +563,13 @@
                 <div className="min-h-screen flex flex-col relative overflow-hidden">
                     
                     {/* Header HUD (Heads Up Display) */}
-                    <header className="bg-forest-dark/90 backdrop-blur-md text-white p-4 shadow-lg sticky top-0 z-40 border-b border-forest-light/30">
+                    <header className="bg-forest/50 backdrop-blur-md text-white p-4 shadow-lg sticky top-0 z-40 border-b border-forest-light/30">
                         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
                             <div className="flex items-center gap-3">
                                 <OsoCharacter className="w-10 h-10 -mt-2 animate-none" />
                                 <div>
-                                    <h1 className="font-title text-xl text-yellow-300 drop-shadow-sm">Módulo 1: La Caja de Herramientas</h1>
-                                    <p className="text-xs text-green-100 hidden sm:block">Orientación Socio Ocupacional - Enseña por Colombia</p>
+                                    <h1 className="font-title text-xl text-forest-dark drop-shadow-sm">La Caja de Herramientas</h1>
+                                    <p className="text-xs text-black hidden sm:block">Orientación Socio Ocupacional - Enseña por Colombia</p>
                                 </div>
                             </div>
                             
@@ -669,7 +689,7 @@
                             
                             <div className="bg-paper p-8 md:p-10 rounded-3xl max-w-2xl w-full text-center paper-texture shadow-2xl relative z-10 border-8 border-white/20 animate-scale-up">
                                 
-                                <OsoCharacter className="w-32 h-40 mx-auto -mt-20 mb-4 animate-float" />
+                                <img src="imgs/oso-presentador2.svg" alt="OSO Presentador" className="w-32 h-40 mx-auto -mt-20 mb-4 animate-float drop-shadow-xl" />
                                 
                                 <h1 className="text-3xl md:text-4xl font-bold text-forest-dark mb-4 font-title">¡Bienvenido al Campamento Base!</h1>
                                 
